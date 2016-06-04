@@ -8,6 +8,39 @@ The hardening of a network device is broken up into three main functions on the 
 
 == Management Plane ==
 
+The management plane is the part of the device that allows to configure it. This consists of the services HTTP, HTTPS, SSH, SNMP, and Telnet to name a few. If your are able to prevent malicious users from logging in, you will prevent attacks from most people being successful. The management plane is the foundation of securing the box.
+
+&lowast; If you are able it is recommended to restrict device configuration to physical access only. This is not manageable in many instances. It is assumed with this guide, that is the case.
+ 
+==== AAA ====
+AAA stands for Authentication, Authorization, and Accounting. This is a framework for securely logging into a device. AAA verify the user is who they say they are, usually through username and password. It verify that users as permission to access that device and restricts their access to the appropriate level. It logs all access attempts. This is implemented in multiple different ways.
+
+Cisco created their own system called TACACS, that implements this framework. Due to the popularity of Cisco, TACACS+ can be used on other vendors products. TACACS+, The current version, is Cisco proprietary and is not the only system to implement this framework. 
+
+RADIUS is an older and slightly less secure implementation of AAA. The main issue with radius is that it dose not encrypt usernames in transit. RADIUS uses UDP to transmit and dose not separate the parts of AAA. RADIUS is a standard and works with every vendor. 
+
+==== Configuration Management ====
+
+Every device should be backed up in event of failure. This can also be used to audit malicious users. The configuration show be saved on any configuration and be sent to a remote server. 
+
+==== Cryptographically Secure Information ====
+
+Any data in transit or at rest should be using the most cryptographically strong methods. Passwords on configuration files are often stored in plain text. These passwords and key can be intercepted and should be protected. 
+
+Cisco level 7 password
+
+==== Disable Unused Services ====
+
+==== Limit Management Access ====
+
+==== Logging ====
+
+==== Secure Management ====
+
+==== Warning banners ====
+
+== Control Plane ==
+
 == Appendix ==
 
 ==== Contact me ====
