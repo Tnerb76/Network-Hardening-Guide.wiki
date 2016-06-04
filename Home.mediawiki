@@ -13,6 +13,7 @@ The management plane is the part of the device that allows to configure it. This
 &lowast; If you are able it is recommended to restrict device configuration to physical access only. This is not manageable in many instances. It is assumed with this guide, that is the case.
  
 ==== AAA ====
+
 AAA stands for Authentication, Authorization, and Accounting. This is a framework for securely logging into a device. AAA verify the user is who they say they are, usually through username and password. It verify that users as permission to access that device and restricts their access to the appropriate level. It logs all access attempts. This is implemented in multiple different ways.
 
 Cisco created their own system called TACACS, that implements this framework. Due to the popularity of Cisco, TACACS+ can be used on other vendors products. TACACS+, The current version, is Cisco proprietary and is not the only system to implement this framework. 
