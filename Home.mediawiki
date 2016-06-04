@@ -1,0 +1,19 @@
+= Network Hardening Guide = 
+== Intro ==
+
+The wiki is meant to aid people in hardening network devices. The recommendations are created from security research and personal experience. This guide will provide expertise across multiple platforms. This wiki is meant for educational purposes and is open for everyone to view. If you have valuable suggestions, contact me via email. My contact info is below and on my profile.
+
+
+The hardening of a network device is broken up into three main functions on the device. The management, control, and data plans are three functions that every device requires to operate layer three or higher. Most guides only provide management plane information. This guide will contain information configuration outside of their guides.
+
+== Management Plane ==
+
+== Appendix ==
+
+==== Contact me ====
+
+[ mailto:neoviper91@gmail.com email me]
+
+==== References ====
+# [ http://www.cisco.com/c/en/us/support/docs/ip/access-lists/13608-21.html Cisco IOS Hardening Guide ]
+# [ http://www.hp.com/rnd/pdfs/Hardening_ProCurve_Switches_White_Paper.pdf HP ProCurve Hardening Guide ]
