@@ -28,10 +28,15 @@ Every device should be backed up in event of failure. This can also be used to a
 
 Any data in transit or at rest should be using the most cryptographically strong methods. Passwords on configuration files are often stored in plain text. These passwords and key can be intercepted and should be protected. 
 
-Cisco level 7 password
+Cisco level seven password is an example of a compromised encryption. You can decrypt any level seven password. You should use a one way hash or strong encryption.
+
+Keys should be long and re-keyed frequently. 64 character alpha-numeric-symbolic is sufficient for an expected decryption time of over 100 years, with AES 512. The key should also be unique for each service. 
+
+When you need to transfer files to or from the device, use a encrypted transfer method. SCP is the recommended transfer method, but HTTPS and FTPS are encrypted. 
 
 ==== Disable Unused Services ====
 
+Unused services can give an attacker more to exploit. You should disable any server you do not use to access the box.
 ==== Limit Management Access ====
 
 ==== Logging ====
