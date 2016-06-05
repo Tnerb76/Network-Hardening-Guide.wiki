@@ -11,7 +11,7 @@ The hardening of a network device is broken up into three main functions on the 
 The management plane is the part of the device that allows to configure it. This consists of the services HTTP, HTTPS, SSH, SNMP, and Telnet to name a few. If your are able to prevent malicious users from logging in, you will prevent attacks from most people being successful. The management plane is the foundation of securing the box.
 
 &lowast; If you are able it is recommended to restrict device configuration to physical access only. This is not manageable in many instances. It is assumed with this guide, that is the case.
- 
+
 ==== AAA ====
 
 AAA stands for Authentication, Authorization, and Accounting. This is a framework for securely logging into a device. AAA verify the user is who they say they are, usually through username and password. It verify that users as permission to access that device and restricts their access to the appropriate level. It logs all access attempts. This is implemented in multiple different ways.
@@ -36,16 +36,41 @@ When you need to transfer files to or from the device, use a encrypted transfer 
 
 ==== Disable Unused Services ====
 
-Unused services can give an attacker more to exploit. You should disable any server you do not use to access the box.
+Unused services can give an attacker more to exploit. You should disable any service you do not use to access the box.
+
 ==== Limit Management Access ====
+
+Management access should be restricted to a few host. In small environments there should be just one management workstation, that is not connected to the internet.  In medium sized environments you can grow that to a management subnet. In larger environments having multiple jump servers that are separated by they services they connect to is best. This is to add an additional security boundary to connect to the device. This can be done with an acl and some devices have the acl built into setting up management access. 
 
 ==== Logging ====
 
+Proactive monitoring is something a lot of people setup, but don't know how to do. The threat is always changing, so you should be monitoring for the changes that need to happen to your security posture. You should send all useful device info to a central log server. If the log server pulls information it should be authenticated. There should be an acl or rule restricting logging to only the logging servers. Logs should be encrypted in transit. SNMP and syslog can be encrypted, but not all logging servers will take in the ciphertext. If that is the case, you can use IPSEC to encrypt the transport. Lastly, read the logs on the server. Set up dashboards to tell you  what the devices are doing. The device will tell you what is wrong with it in a problem scenario.
+
 ==== Secure Management ====
 
-==== Warning banners ====
+You should only access the device with secure protocols. HTTP and Telnet are protocols that send everything in plaintext. SSH and HTTPS are encrypted. SSH version one is cryptographically broken, so using the current version of protocols and strong authentication is key. SSH should be version two and be using group 16. You should generate large certs for authenticating, ie larger than 2048. If possible give the device a domain signed cert. This will give it an expiration date and allows you to revoke it. 
+
+==== Warning Banners ====
+
+Warning and logon banners do not make it harder for attackers to break in. The banner dose tell them that they are going to jail if they get caught. Banners are very important in a legal sense. Every employee needs to be aware that when he logs onto this device he has no expectation of privacy and must follow company guidelines. This allows your legal team to act if an employee intentionally or unintentionally dose something malicious that should cause adverse action to the employee. If the banner is not there the employee has an expectation of privacy and those logs are not admissible in court. The banners should notify them of their lack of rights and that they agree to those terms by logging into the device.
 
 == Control Plane ==
+
+The control plane is the part of the device that routes all of the packets. If you lose control of where you are routing the packets, your network will be going down soon after that. You should protect what routes your device receives and broadcast. You should limit the amount of traffic sent to the CPU, so the device doesn't lock up. In general, it is recommended to drop resource intensive packets like fragments and proxy ARPs. 
+
+==== Control Plane Policing ====
+
+Control plane policing is the act of restricting the traffic destine for the CPU. This can be very resource intensive and is not recommended to be generic config for each device. You should only allow traffic that needs to go to the CPU to be sent, but that acl would be causing a lot of processing. 
+
+==== Restrict Control Traffic ====
+
+You should only be taking routing protocols with specific hosts. There should be an acl or rule dictating that. The acls that you set up to restrict SSH, HTTPs, and SNMP would be doing that. 
+
+==== Secure Routing ====
+
+All routing should be authenticated and encrypted. You should filter what routes you should be receiving and sending. You should have a weighted static default route to fail to. You should not summarize routes. This will prevent your network from receiving bad routes and broadcasting routes that aren't specific enough.
+
+== Data Plane ==
 
 == Appendix ==
 
